@@ -24,9 +24,17 @@ Lebende Liste offener Punkte. Stand: 2026-09-26.
 - [x] **Fremde Matches wirkten wie eigene (Kiesel, 05.12.2026):** Banner „Passt zu dir“ stand auf jeder
   Match-Karte, Knopf und Start-Hinweis zählten alle Matches. Jetzt: Ansprache nur für Beteiligte, fremde
   Matches neutral („Match mit …“, „n Matches im Spiel“). Hilfe DE/EN ergänzt.
-- [ ] **Korrigierte Routine-Skripte auf den Rechner bringen, auf dem die Nachtroutine läuft** (dort lief am
-  24.11. und 01.12.2026 noch das alte `aufraeumen.ps1` und hat das Abschluss-Protokoll überschrieben).
-- [ ] **Migration Ereignisprotokoll in Supabase ausführen** und danach mit einem Test-Verzicht prüfen,
+- [ ] **VPS-Nachtlauf `/opt/fourstands/fourstands.py` (Python-Port, läuft seit 09.11.2026 statt der
+  Laptop-Skripte) an die App angleichen.** Der Port ist seit 08.11.2026 unverändert. Offen dort:
+  (1) Aufräumen: Abschluss-Protokoll erledigter Einträge stehen lassen — **vor dem Lauf am 09.12.2026 06:24**
+  (Heidenheim); am 24.11. und 01.12.2026 hat der Port es überschrieben. (2) Terminierungs-Prüfung in
+  `termine()`: Platzhalterzeiten nicht übernehmen (Stand 05.12.2026: die 16 Spiele ab 31.01.2027 haben
+  wieder eine Anstoßzeit, Gesuche sind dort möglich). (3) Sortierung `suOrder`. (4) Ruhezeit der Frist.
+  (5) Ereignisprotokoll im Bericht zeigen. Arbeit gehört in den Pfad 04 (Repo `llm-wiki-engine`).
+  Die Skripte `aufraeumen.ps1`/`aktivitaet.ps1`/`sync-termine.ps1` auf dem Laptop laufen nicht mehr automatisch.
+- [x] **Migration Ereignisprotokoll in Supabase ausgeführt** (05.12.2026; Tabelle `ereignisse` und RPC
+  `zurueckstufen` von außen erreichbar).
+- [ ] **Ereignisprotokoll im Betrieb bestätigen:** nach dem ersten echten Verzicht oder Fristablauf prüfen,
   dass eine Zeile in `ereignisse` entsteht.
   - **Korrektur (Stephan, 26.09.2026):** „Für mich selbst" gilt auch **mit Begleitung** (Anzahl frei);
     „für andere" nur, wenn das Mitglied selbst **nicht** mitgeht. Die zuerst ausgelieferte Fassung

@@ -2,7 +2,7 @@
 
 FC St. Pauli Fanclub **FourStands** – self-hosted ticket exchange app.
 
-> Einordnung: eigenständiger Hauptpfad **03 FourStands** (Leitfaden: `C:\Users\steph\OneDrive - prodAIx\Arbeit\07_Claude\LEITFADEN-Projektstruktur.md`, globale Regeln: `C:\Users\steph\.claude\CLAUDE.md`). Tägliche Routine: `C:\Users\steph\.claude\scheduled-tasks\fourstands-feedback-check\`. Chat-Titel `[FourStands] …`.
+> Einordnung: eigenständiger Hauptpfad **03 FourStands** (Leitfaden: `C:\Users\steph\OneDrive - prodAIx\Arbeit\07_Claude\LEITFADEN-Projektstruktur.md`, globale Regeln: `C:\Users\steph\.claude\CLAUDE.md`). Tägliche Routine: seit 09.11.2026 **auf dem VPS** als Python-Port `/opt/fourstands/fourstands.py` (06:24 Uhr, Bericht im Wiki `stephan:wiki/betrieb/fourstands-aktuell.md`); die Laptop-Skripte unter `C:\Users\steph\.claude\scheduled-tasks\fourstands-feedback-check\` sind pausiert und laufen nicht mehr automatisch. Regeländerungen, die der Nachtlauf nachbildet (Warteschlange, Frist, Terminierung, Aufräumen), müssen im Port nachgezogen werden (Pfad 04, Repo `llm-wiki-engine`). Zu Beginn die Wiki-Seite `stephan:wiki/privat/fourstands-ticketboerse.md` lesen. Chat-Titel `[FourStands] …`.
 
 ## Was ist das?
 
