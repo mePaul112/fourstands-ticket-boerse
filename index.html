@@ -531,6 +531,7 @@ body.light .menu-item:hover { background: #00000008; }
 /* Match-Pille im Spielbalken + Popup */
 .match-pill { flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; background:var(--ma); color:#1a1408; border:none; border-radius:999px; padding:6px 12px; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:12px; letter-spacing:1px; text-transform:uppercase; cursor:pointer; white-space:nowrap; }
 .match-pill.mp-new { animation:mppulse 1.4s ease-in-out infinite; }
+.match-pill.mp-other { background:transparent; color:var(--mu); border:1px solid var(--mu); }
 @keyframes mppulse { 0%,100%{ box-shadow:0 0 0 0 rgba(251,191,36,.55); } 50%{ box-shadow:0 0 0 7px rgba(251,191,36,0); } }
 .mm-row { padding:9px 0; border-bottom:1px solid var(--bd); font-size:13px; line-height:1.45; }
 .mm-row:last-child { border-bottom:none; }
@@ -547,6 +548,7 @@ body.light .menu-item:hover { background: #00000008; }
 .fb-hint { font-size:11px; color:var(--mu); }
 .match-cta { margin-top:8px; padding:6px 10px; background:#fbbf2418; border:1px solid var(--ma); border-radius:6px; font-family:'Barlow Condensed',sans-serif; font-size:12px; font-weight:700; letter-spacing:.5px; color:var(--ma); cursor:pointer; }
 .match-cta:hover { background:#fbbf2430; }
+.match-cta.oth { background:transparent; border-color:var(--mu); color:var(--mu); font-weight:600; }
 .mm-link { color:var(--ma); font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
 .card.flash { animation:cardflash 1.6s ease-out; }
 @keyframes cardflash { 0%,15%{ background:#fbbf2433; box-shadow:0 0 0 2px var(--ma) inset; } 100%{ background:transparent; box-shadow:none; } }
@@ -1127,8 +1129,8 @@ const I18N={
   ctrl_done:'Erledigte zeigen',ctrl_mine:'Nur meine',
   help_title:"So funktioniert's", help_su:'<strong>Suche</strong> – du brauchst ein Ticket → du kommst mit Zeitstempel in die Warteschlange.',
   help_bi:'<strong>Biete</strong> – du hast ein Ticket übrig → Bereich &amp; Anzahl eintragen.', help_ta:'<strong>Tausch</strong> – du hast Bereich A und willst Bereich B.',
-  help_match:'Passt eine Suche zu einem Angebot (oder zwei Tausche zueinander), erscheint oben ein <span style="color:var(--ma)">⚡ Match</span>. Kontakt läuft direkt über den 📱 Signal-Link.',
-  lbl_su:'Suche',lbl_bi:'Biete',lbl_ta:'Tausch', badge_mine:'Dein',tag_match:'⚡ Match',match_cta:'⚡ Passt zu dir – Partner-Eintrag öffnen 👉', done_btn:'✓ Erledigt',done_lbl:'✓ ERLEDIGT', card_tg:'Tausche gegen:',anz:'× Tickets',
+  help_match:'Passt eine Suche zu einem Angebot (oder zwei Tausche zueinander), erscheint oben ein <span style="color:var(--ma)">⚡ Match</span>. Kontakt läuft direkt über den 📱 Signal-Link. Matches sehen alle, damit klar ist, was läuft. Handeln (Deal, Verzichten) können nur die beiden Beteiligten: Bei deinem eigenen Match steht „Passt zu dir“ und oben „Dein Match“, bei fremden nur „Match mit …“.',
+  lbl_su:'Suche',lbl_bi:'Biete',lbl_ta:'Tausch', badge_mine:'Dein',tag_match:'⚡ Match',match_cta:'⚡ Passt zu dir – Partner-Eintrag öffnen 👉',match_cta_o:'⚡ Match mit % – Eintrag ansehen', done_btn:'✓ Erledigt',done_lbl:'✓ ERLEDIGT', card_tg:'Tausche gegen:',anz:'× Tickets',
   mb_match:'MATCH',mb_seeks:'sucht',mb_offers:'bietet',mb_swap:'TAUSCH-MATCH',
   f_open:'Formular schließen',f_su_add:'Ich suche ein Ticket eintragen',f_bi_add:'Ich habe ein Ticket abzugeben',f_ta_add:'Ich möchte tauschen',
   m_lang:'Sprache',m_help:'Anleitung & Hilfe',m_fb:'Feedback geben',m_share:'Börse teilen',m_setup:'Setup',m_admin_on:'Admin anmelden',m_admin_off:'Admin abmelden',
@@ -1141,7 +1143,7 @@ const I18N={
   btn_su:'🔍 In Warteschlange eintragen',btn_bi:'🎟️ Ticket eintragen',btn_ta:'🔄 Tausch eintragen',
   dm_title:'Eintrag entfernen?',dm_body:'Der Eintrag wird ausgeblendet (nicht endgültig gelöscht). Admin kann ihn im Supabase-Dashboard wiederherstellen.',dm_cancel:'Abbrechen',dm_delete:'Entfernen',t_removed:'✓ Entfernt',rm_title:'Eintrag entfernen (Admin)',
   time_now:'gerade eben',time_min:'vor % Min.',time_hr:'vor % Std.',
-  t_added:'✓ Eingetragen',t_name:'Bitte Name angeben',t_nogame:'Kein Spiel ausgewählt',t_done:'✓ Erledigt – rückgängig über „Erledigte zeigen"',t_deleted:'✓ Gelöscht',t_linkcopied:'✓ Link kopiert',t_dealdone:'✓ Deal – rückgängig über „Erledigte zeigen"',confirm_deal:'Deal abschließen? Dein Eintrag UND der des Match-Partners werden auf erledigt gesetzt.',empty_offline:'⚠️ Keine Verbindung zur Datenbank – bitte Internet prüfen und neu laden.',empty_first:'Noch keine Einträge für dieses Spiel – sei die/der Erste! 🎟️',t_passed:'⏭ Zurückgestellt – nächste:r ist dran',t_saved:'✓ Gespeichert',deal_btn:'🤝 Deal',deal_t:'Deal durchgeführt – beide Einträge werden erledigt',pass_btn:'⏭ Verzicht',reopen_btn:'↩ Wieder öffnen',reopen_t:'Eintrag wieder auf „offen" setzen',t_reopened:'✓ Wieder geöffnet',edit_t:'Bearbeiten',em_title:'Eintrag bearbeiten',em_save:'Speichern',frist_pause:'pausiert bis % Uhr',frist_left:'Frist: noch %',frist_over:'Frist abgelaufen',unit_h:'Std.',unit_d:'Tage',t_dupsu:'Für dieses Spiel hast du schon ein offenes Gesuch dieser Art (gleicher Signal-Kontakt). Je Spiel geht eins für dich und eins nur für andere.',sig_user_t:'Signal-Benutzername – tippen zum Kopieren, dann in Signal suchen',t_sigcopied:'✓ Benutzername kopiert – in Signal suchen',newm:'🆕 % neue Matches seit deinem letzten Besuch',newm1:'🆕 1 neuer Match seit deinem letzten Besuch',newm_ack:'tippen zum Ausblenden',fb_title:'💬 Feedback zur Testphase',fb_intro:'Sag uns kurz, was gut läuft, hakt oder fehlt. Antworten darauf erscheinen für alle sichtbar im 💬-Reiter.',fb_cat:'Art',fb_bug:'🐞 Fehler',fb_idea:'💡 Idee',fb_q:'❓ Verständnisfrage',fb_praise:'👍 Lob',fb_msg:'Nachricht *',fb_send:'Senden',fb_needmsg:'Bitte eine Nachricht eingeben',t_fbsent:'✓ Danke für dein Feedback!',mp_lbl:'Matches',mp_one:'Match',mm_title:'⚡ Matches',mm_intro:'Diese Einträge passen zusammen. Kontakt direkt über den 📱 Signal-Link beim Eintrag. Tipp: Über ⋮ → 🔔 bekommst du Browser-Hinweise bei neuen Matches.',mm_ok:'Verstanden',mm_none:'Aktuell keine Matches für dieses Spiel.',me_title:'Das bin ich',me_intro:'Deine Einträge werden über den Signal-Kontakt erkannt (Pflicht) – nimm auf jedem Gerät denselben. Der Name ist nur ein Anzeigename und jederzeit änderbar.',me_name:'Anzeigename (optional)',me_you:'Du bist',me_change:'ändern',me_setup:'Tippen, um deinen Signal-Kontakt zu setzen (damit deine Einträge erkannt werden)',cho_title:'Neuer Eintrag',cho_su:'Ticket suchen',cho_bi:'Ticket anbieten',cho_ta:'Tauschen',help_steps:'👉 In 3 Schritten: 1) Spiel oben wählen · 2) Suche / Biete / Tausch eintragen · 3) bei ⚡ Match per Signal melden.',
+  t_added:'✓ Eingetragen',t_name:'Bitte Name angeben',t_nogame:'Kein Spiel ausgewählt',t_done:'✓ Erledigt – rückgängig über „Erledigte zeigen"',t_deleted:'✓ Gelöscht',t_linkcopied:'✓ Link kopiert',t_dealdone:'✓ Deal – rückgängig über „Erledigte zeigen"',confirm_deal:'Deal abschließen? Dein Eintrag UND der des Match-Partners werden auf erledigt gesetzt.',empty_offline:'⚠️ Keine Verbindung zur Datenbank – bitte Internet prüfen und neu laden.',empty_first:'Noch keine Einträge für dieses Spiel – sei die/der Erste! 🎟️',t_passed:'⏭ Zurückgestellt – nächste:r ist dran',t_saved:'✓ Gespeichert',deal_btn:'🤝 Deal',deal_t:'Deal durchgeführt – beide Einträge werden erledigt',pass_btn:'⏭ Verzicht',reopen_btn:'↩ Wieder öffnen',reopen_t:'Eintrag wieder auf „offen" setzen',t_reopened:'✓ Wieder geöffnet',edit_t:'Bearbeiten',em_title:'Eintrag bearbeiten',em_save:'Speichern',frist_pause:'pausiert bis % Uhr',frist_left:'Frist: noch %',frist_over:'Frist abgelaufen',unit_h:'Std.',unit_d:'Tage',t_dupsu:'Für dieses Spiel hast du schon ein offenes Gesuch dieser Art (gleicher Signal-Kontakt). Je Spiel geht eins für dich und eins nur für andere.',sig_user_t:'Signal-Benutzername – tippen zum Kopieren, dann in Signal suchen',t_sigcopied:'✓ Benutzername kopiert – in Signal suchen',newm:'🆕 % neue Matches für dich seit deinem letzten Besuch',newm1:'🆕 1 neues Match für dich seit deinem letzten Besuch',newm_ack:'tippen zum Ausblenden',fb_title:'💬 Feedback zur Testphase',fb_intro:'Sag uns kurz, was gut läuft, hakt oder fehlt. Antworten darauf erscheinen für alle sichtbar im 💬-Reiter.',fb_cat:'Art',fb_bug:'🐞 Fehler',fb_idea:'💡 Idee',fb_q:'❓ Verständnisfrage',fb_praise:'👍 Lob',fb_msg:'Nachricht *',fb_send:'Senden',fb_needmsg:'Bitte eine Nachricht eingeben',t_fbsent:'✓ Danke für dein Feedback!',mp_lbl:'Matches im Spiel',mp_one:'Match im Spiel',mp_mine1:'Dein Match',mp_mine:'eigene Matches',mm_title:'⚡ Matches',mm_intro:'Diese Einträge passen zusammen. Kontakt direkt über den 📱 Signal-Link beim Eintrag. Tipp: Über ⋮ → 🔔 bekommst du Browser-Hinweise bei neuen Matches.',mm_ok:'Verstanden',mm_none:'Aktuell keine Matches für dieses Spiel.',me_title:'Das bin ich',me_intro:'Deine Einträge werden über den Signal-Kontakt erkannt (Pflicht) – nimm auf jedem Gerät denselben. Der Name ist nur ein Anzeigename und jederzeit änderbar.',me_name:'Anzeigename (optional)',me_you:'Du bist',me_change:'ändern',me_setup:'Tippen, um deinen Signal-Kontakt zu setzen (damit deine Einträge erkannt werden)',cho_title:'Neuer Eintrag',cho_su:'Ticket suchen',cho_bi:'Ticket anbieten',cho_ta:'Tauschen',help_steps:'👉 In 3 Schritten: 1) Spiel oben wählen · 2) Suche / Biete / Tausch eintragen · 3) bei ⚡ Match per Signal melden.',
   m_notif:'Match-Benachrichtigung',st_on:'An',st_off:'Aus',t_notif_on:'✓ Benachrichtigung bei neuen Matches aktiv (solange die Börse in einem Tab geöffnet ist)',t_notif_off:'Match-Benachrichtigung aus',t_notif_denied:'Vom Browser blockiert – bitte Benachrichtigungen für diese Seite in den Browser-Einstellungen erlauben',t_notif_unsup:'Dieser Browser unterstützt keine Benachrichtigungen',nt_title:'⚡ Neues Match für dich!',nt_hint:'jetzt per Signal melden',
   t_su_locked:'Gesuche sind für dieses Spiel noch nicht möglich – es ist noch nicht zeitgenau terminiert.',su_locked_info:'⏳ <strong>Noch keine Gesuche möglich.</strong> Dieses Spiel ist noch nicht zeitgenau terminiert (die Anstoßzeit fehlt). Gesuche werden freigeschaltet, sobald der Spieltag terminiert ist – so verhindern wir Vorrats-Gesuche für eine bessere Platzierung in der Warteschlange.',su_rule_max:'Fairness-Regel: maximal % aktive Gesuche gleichzeitig (für anstehende Spiele).',t_su_max:'Maximal % aktive Gesuche gleichzeitig – bitte zuerst ein altes Gesuch erledigen oder entfernen.',t_err:'Fehler: ',
   wq_sum:'▶ Beispiel ansehen: So läuft die Warteschlange',wq_step:'Schritt % von #',wq_prev:'Zurück',wq_next:'Weiter',wq_again:'Von vorn',wq_play:'Abspielen',wq_pause:'Pause',wq_nx:'🎟 dran',wq_df:'× zurück',wq_self:'für mich',wq_oth:'für andere',wq_note:'Die Namen sind erfunden. Ein Angebot geht immer an das vorderste Gesuch, zu dem der Stand passt.',
@@ -1160,8 +1162,8 @@ const I18N={
   ctrl_done:'Show done',ctrl_mine:'Only mine',
   help_title:'How it works', help_su:'<strong>Search</strong> – you need a ticket → you join the queue with a timestamp.',
   help_bi:'<strong>Offer</strong> – you have a spare ticket → enter area &amp; quantity.', help_ta:'<strong>Swap</strong> – you have area A and want area B.',
-  help_match:'If a search matches an offer (or two swaps fit), a <span style="color:var(--ma)">⚡ Match</span> appears at the top. Contact runs directly via the 📱 Signal link.',
-  lbl_su:'Search',lbl_bi:'Offer',lbl_ta:'Swap', badge_mine:'Yours',tag_match:'⚡ Match',match_cta:'⚡ Matches you – open the partner entry 👉', done_btn:'✓ Done',done_lbl:'✓ DONE', card_tg:'Wants in return:',anz:'× tickets',
+  help_match:'If a search matches an offer (or two swaps fit), a <span style="color:var(--ma)">⚡ Match</span> appears at the top. Contact runs directly via the 📱 Signal link. Everyone can see matches, so it is clear what is going on. Only the two people involved can act (deal, pass): your own match says “Matches you” and “Your match” at the top, others only say “Match with …”.',
+  lbl_su:'Search',lbl_bi:'Offer',lbl_ta:'Swap', badge_mine:'Yours',tag_match:'⚡ Match',match_cta:'⚡ Matches you – open the partner entry 👉',match_cta_o:'⚡ Match with % – view entry', done_btn:'✓ Done',done_lbl:'✓ DONE', card_tg:'Wants in return:',anz:'× tickets',
   mb_match:'MATCH',mb_seeks:'seeks',mb_offers:'offers',mb_swap:'SWAP MATCH',
   f_open:'Close form',f_su_add:'Add: I am looking for a ticket',f_bi_add:'Add: I have a ticket to give',f_ta_add:'Add: I want to swap',
   m_lang:'Language',m_help:'Guide & help',m_fb:'Give feedback',m_share:'Share the board',m_setup:'Setup',m_admin_on:'Admin sign in',m_admin_off:'Admin sign out',
@@ -1174,7 +1176,7 @@ const I18N={
   btn_su:'🔍 Join the queue',btn_bi:'🎟️ Add ticket',btn_ta:'🔄 Add swap',
   dm_title:'Remove entry?',dm_body:'The entry will be hidden (not permanently deleted). An admin can restore it in the Supabase dashboard.',dm_cancel:'Cancel',dm_delete:'Remove',t_removed:'✓ Removed',rm_title:'Remove entry (admin)',
   time_now:'just now',time_min:'% min ago',time_hr:'% h ago',
-  t_added:'✓ Added',t_name:'Please enter a name',t_nogame:'No match selected',t_done:'✓ Done – undo via "Show done"',t_deleted:'✓ Deleted',t_linkcopied:'✓ Link copied',t_dealdone:'✓ Deal – undo via "Show done"',confirm_deal:'Close the deal? Your entry AND the matched partner will be marked done.',empty_offline:'⚠️ No connection to the database – check your internet and reload.',empty_first:'No entries for this match yet – be the first! 🎟️',t_passed:'⏭ Deferred – next in line',t_saved:'✓ Saved',deal_btn:'🤝 Deal',deal_t:'Deal done – both entries get closed',pass_btn:'⏭ Pass',reopen_btn:'↩ Reopen',reopen_t:'Set entry back to “open”',t_reopened:'✓ Reopened',edit_t:'Edit',em_title:'Edit entry',em_save:'Save',frist_pause:'paused until %',frist_left:'expires in %',frist_over:'expired',unit_h:'h',unit_d:'d',t_dupsu:'You already have an open search of this kind for this match (same Signal contact). Per match you can have one for yourself and one only for others.',sig_user_t:'Signal username – tap to copy, then search in Signal',t_sigcopied:'✓ Username copied – search in Signal',newm:'🆕 % new matches since your last visit',newm1:'🆕 1 new match since your last visit',newm_ack:'tap to dismiss',fb_title:'💬 Feedback on the test phase',fb_intro:'Tell us what works, what is unclear or missing. Replies are shown to everyone in the 💬 tab.',fb_cat:'Type',fb_bug:'🐞 Bug',fb_idea:'💡 Idea',fb_q:'❓ Question',fb_praise:'👍 Praise',fb_msg:'Message *',fb_send:'Send',fb_needmsg:'Please enter a message',t_fbsent:'✓ Thanks for your feedback!',mp_lbl:'matches',mp_one:'match',mm_title:'⚡ Matches',mm_intro:'These entries fit together. Get in touch via the 📱 Signal link on the entry. Tip: enable browser alerts for new matches via ⋮ → 🔔.',mm_ok:'Got it',mm_none:'No matches for this game right now.',me_title:'This is me',me_intro:'Your entries are recognized by your Signal contact (required) – use the same one on every device. The name is just a display label and can be changed anytime.',me_name:'Display name (optional)',me_you:'You are',me_change:'change',me_setup:'Tap to set your Signal contact (so your entries are recognized)',cho_title:'New entry',cho_su:'Search ticket',cho_bi:'Offer ticket',cho_ta:'Swap',help_steps:'👉 In 3 steps: 1) pick the match above · 2) add search / offer / swap · 3) on a ⚡ match get in touch via Signal.',
+  t_added:'✓ Added',t_name:'Please enter a name',t_nogame:'No match selected',t_done:'✓ Done – undo via "Show done"',t_deleted:'✓ Deleted',t_linkcopied:'✓ Link copied',t_dealdone:'✓ Deal – undo via "Show done"',confirm_deal:'Close the deal? Your entry AND the matched partner will be marked done.',empty_offline:'⚠️ No connection to the database – check your internet and reload.',empty_first:'No entries for this match yet – be the first! 🎟️',t_passed:'⏭ Deferred – next in line',t_saved:'✓ Saved',deal_btn:'🤝 Deal',deal_t:'Deal done – both entries get closed',pass_btn:'⏭ Pass',reopen_btn:'↩ Reopen',reopen_t:'Set entry back to “open”',t_reopened:'✓ Reopened',edit_t:'Edit',em_title:'Edit entry',em_save:'Save',frist_pause:'paused until %',frist_left:'expires in %',frist_over:'expired',unit_h:'h',unit_d:'d',t_dupsu:'You already have an open search of this kind for this match (same Signal contact). Per match you can have one for yourself and one only for others.',sig_user_t:'Signal username – tap to copy, then search in Signal',t_sigcopied:'✓ Username copied – search in Signal',newm:'🆕 % new matches for you since your last visit',newm1:'🆕 1 new match for you since your last visit',newm_ack:'tap to dismiss',fb_title:'💬 Feedback on the test phase',fb_intro:'Tell us what works, what is unclear or missing. Replies are shown to everyone in the 💬 tab.',fb_cat:'Type',fb_bug:'🐞 Bug',fb_idea:'💡 Idea',fb_q:'❓ Question',fb_praise:'👍 Praise',fb_msg:'Message *',fb_send:'Send',fb_needmsg:'Please enter a message',t_fbsent:'✓ Thanks for your feedback!',mp_lbl:'matches in this game',mp_one:'match in this game',mp_mine1:'Your match',mp_mine:'matches of yours',mm_title:'⚡ Matches',mm_intro:'These entries fit together. Get in touch via the 📱 Signal link on the entry. Tip: enable browser alerts for new matches via ⋮ → 🔔.',mm_ok:'Got it',mm_none:'No matches for this game right now.',me_title:'This is me',me_intro:'Your entries are recognized by your Signal contact (required) – use the same one on every device. The name is just a display label and can be changed anytime.',me_name:'Display name (optional)',me_you:'You are',me_change:'change',me_setup:'Tap to set your Signal contact (so your entries are recognized)',cho_title:'New entry',cho_su:'Search ticket',cho_bi:'Offer ticket',cho_ta:'Swap',help_steps:'👉 In 3 steps: 1) pick the match above · 2) add search / offer / swap · 3) on a ⚡ match get in touch via Signal.',
   m_notif:'Match notifications',st_on:'On',st_off:'Off',t_notif_on:'✓ Notifications for new matches enabled (while the board is open in a tab)',t_notif_off:'Match notifications off',t_notif_denied:'Blocked by the browser – please allow notifications for this site in the browser settings',t_notif_unsup:'This browser does not support notifications',nt_title:'⚡ New match for you!',nt_hint:'get in touch via Signal now',
   t_su_locked:'Searches are not possible for this match yet – its kickoff is not scheduled yet.',su_locked_info:'⏳ <strong>No searches yet.</strong> This match has no fixed kickoff time yet. Searches open up once the match is officially scheduled – this prevents stockpiling searches for a better queue position.',su_rule_max:'Fairness rule: at most % active searches at a time (for upcoming matches).',t_su_max:'At most % active searches at a time – please close or remove an old search first.',t_err:'Error: ',
   wq_sum:'▶ Show example: how the queue works',wq_step:'Step % of #',wq_prev:'Back',wq_next:'Next',wq_again:'Start over',wq_play:'Play',wq_pause:'Pause',wq_nx:'🎟 next',wq_df:'× back',wq_self:'for me',wq_oth:'for others',wq_note:'The names are made up. An offer always goes to the first search in the queue that matches its stand.',
@@ -1377,7 +1379,9 @@ function gotoEntry(id){
 // Stabile Schlüssel je Match (sortiertes ID-Paar) für "neue seit letztem Besuch"
 const matchKeys=()=>mats().map(m=>m.t==='sb'?'sb~'+[m.s.id,m.b.id].sort().join('~'):'tt~'+[m.t1.id,m.t2.id].sort().join('~'));
 // Einmaliger Schnappschuss beim App-Start: wie viele Matches sind neu ggü. gesehenen?
-function snapshotNew(){ const k=matchKeys(); newMatchN=k.filter(x=>!seen.has(x)).length; k.forEach(x=>seen.add(x)); allMatchPairs().forEach(p=>seen.add(p.k)); svseen(); }
+// Gezaehlt werden nur EIGENE neue Matches (Kiesel, 12/2026: fremde Matches wirkten wie eigene)
+const mineMatch=m=>m.t==='sb'?(isMine(m.s)||isMine(m.b)):(isMine(m.t1)||isMine(m.t2));
+function snapshotNew(){ const k=matchKeys(), ms=mats(); newMatchN=k.filter((x,i)=>!seen.has(x)&&mineMatch(ms[i])).length; k.forEach(x=>seen.add(x)); allMatchPairs().forEach(p=>seen.add(p.k)); svseen(); }
 // Hinweis wegklicken
 function dismissNew(){ newMatchN=0; ren(); }
 // ── MATCH-BENACHRICHTIGUNG (App-Info + Browser-Notification, opt-in) ──
@@ -1524,15 +1528,21 @@ async function evalQueue(){
     const games=st.aktiv?[st.aktiv]:[];
     const ops=[];
     games.forEach(gid=>{
-      const matched=new Set(sbMatchesForGame(gid).map(m=>m.s.id));
+      const matched=new Map(sbMatchesForGame(gid).map(m=>[m.s.id,m.b.id])); // Gesuch -> zugeordnetes Angebot
       st.ei.filter(e=>e.sid===gid&&e.typ==='su'&&e.s==='o').forEach(s=>{
         if(matched.has(s.id)){
           if(!s.msince){ const iso=new Date(now).toISOString(); ops.push({id:s.id,f:{match_since:iso},loc:()=>s.msince=iso}); }
-          else if(fristUsed(new Date(s.msince).getTime(),now,kickMs(gid))>durMs){ /* Ruhezeit zaehlt nicht mit */ const nd=(s.defer||0)+1; ops.push({id:s.id,f:{defer:nd,match_since:null},loc:()=>{s.defer=nd;s.msince=null;}}); }
+          else if(fristUsed(new Date(s.msince).getTime(),now,kickMs(gid))>durMs){ /* Ruhezeit zaehlt nicht mit */ ops.push({frist:s,b:matched.get(s.id)}); }
         }else if(s.msince){ ops.push({id:s.id,f:{match_since:null},loc:()=>s.msince=null}); }
       });
     });
-    for(const op of ops){ const{error}=await sb.from('eintraege').update(op.f).eq('id',op.id); if(!error)op.loc(); }
+    let stale=false;
+    for(const op of ops){
+      if(op.frist){ // Frist abgelaufen: zurueckstufen + protokollieren; null = anderes Geraet war schneller
+        try{ const nd=await dbZurueck(op.frist,'frist',op.b); if(nd==null)stale=true; else{ op.frist.defer=nd; op.frist.msince=null; } }catch(e){ console.warn('zurueckstufen',e); }
+        continue; }
+      const{error}=await sb.from('eintraege').update(op.f).eq('id',op.id); if(!error)op.loc(); }
+    if(stale) await ldei();
     if(ops.length){ ren(); go(cur); }
   }catch(e){ console.warn('evalQueue',e); }
   finally{ evaluating=false; }
@@ -1589,10 +1599,32 @@ async function dbDefer(id,val){ // Warteschlangen-Stufe (Verzicht/Demotion)
   if(sb){const{error}=await sb.from('eintraege').update({defer:val}).eq('id',id);if(error)throw error;}
   copiesE(id).forEach(e=>e.defer=val); if(!sb)svbck();
 }
+// Zurueckstufung mit Ereignisprotokoll (RPC zurueckstufen, Migration 2026-11-23): erhoeht defer und
+// schreibt Zeitpunkt + Grund ('verzicht'|'frist') + zugeordnetes Angebot in public.ereignisse, beides in
+// einer Transaktion. Rueckgabe = neuer defer-Wert; null = der Eintrag wurde inzwischen anderswo
+// geaendert (nichts getan). Fehlt die Funktion noch, laeuft das alte Einzel-Update ohne Protokoll.
+let logRpc=true;
+async function dbZurueck(e,grund,angebot){
+  const alt=e.defer||0;
+  if(logRpc){
+    const{data,error}=await sb.rpc('zurueckstufen',{e_id:e.id,erwartet:alt,grund,angebot:angebot||null});
+    if(!error) return data==null?null:data;
+    if(!/PGRST202|42883/.test(String(error.code||''))&&!/could not find the function/i.test(String(error.message||''))) throw error;
+    logRpc=false; console.warn('Ereignisprotokoll fehlt (Migration 2026-11-23) - Zurueckstufung ohne Protokoll');
+  }
+  const f=grund==='frist'?{defer:alt+1,match_since:null}:{defer:alt+1};
+  const{error}=await sb.from('eintraege').update(f).eq('id',e.id); if(error)throw error;
+  return alt+1;
+}
 // Einmaliges Verzichten: Suche rutscht in der Warteschlange zurueck, naechste:r kommt dran
 async function passOnce(id){
   const e=st.ei.find(x=>x.id===id); if(!e)return;
-  try{ sld(true); await dbDefer(id,(e.defer||0)+1); ren(); go(cur); toast(t('t_passed')); }
+  try{ sld(true);
+    if(sb){ const m=sbMatchesForGame(e.sid).find(x=>x.s.id===id);
+      const nd=await dbZurueck(e,'verzicht',m?m.b.id:null);
+      if(nd==null) await ldei(); else copiesE(id).forEach(x=>x.defer=nd); }
+    else await dbDefer(id,(e.defer||0)+1);
+    ren(); go(cur); toast(t('t_passed')); }
   catch(er){ toast(t('t_err')+(er.message||er),true); }
   finally{ sld(false); }
 }
@@ -1762,7 +1794,7 @@ function cardH(e,nr,mi){
         ${isM&&e.typ==='su'&&e.msince?`<span class="meta-time" style="color:var(--ma)">⏳ ${fristTxt(e)}</span>`:''}
       </div>
       ${e.no?`<div class="card-note">💬 ${esc(e.no)}</div>`:''}
-      ${isM&&e.s==='o'&&partnerMap[e.id]?`<div class="match-cta" onclick="gotoEntry('${partnerMap[e.id]}')">${t('match_cta')}</div>`:''}
+      ${isM&&e.s==='o'&&partnerMap[e.id]?(mineB?`<div class="match-cta" onclick="gotoEntry('${partnerMap[e.id]}')">${t('match_cta')}</div>`:`<div class="match-cta oth" onclick="gotoEntry('${partnerMap[e.id]}')">${t('match_cta_o').replace('%',esc((findE(partnerMap[e.id])||{}).nm||'?'))}</div>`):''}
       ${adm&&e.cat?`<div class="card-note" style="font-style:normal;color:var(--mu)">🔒 ${t('consent_proof')}: ${new Date(e.cat).toLocaleString(lang==='en'?'en-GB':'de-DE')}</div>`:''}
     </div>
     <div class="card-acts">
@@ -1983,7 +2015,7 @@ function helpPage(){
         <div class="setup-section-title" style="border:none;margin-bottom:6px">⚡ Matches &amp; Warteschlange</div>
         <p>Ein <strong>Match</strong> erscheint, wenn eine Suche und ein Angebot zum selben Stand passen (oder die Suche „egal" ist) – beim Tausch, wenn zwei Wünsche gegenseitig passen. Gibt es Matches, zeigt eine goldene <strong>⚡-Pille</strong> im Spielbalken die Anzahl; ein Tipp darauf öffnet die Match-Liste. Zusätzlich sind passende Einträge in der Liste mit ⚡ markiert. <strong>Direkt zum Partner:</strong> Tippe im Popup auf einen Namen – oder bei einem markierten Eintrag auf „Partner-Eintrag öffnen" – und du springst direkt zum passenden Eintrag (dort ist der Signal-Kontakt).</p>
         <p><strong>Vergabe nach Reihenfolge:</strong> Suchen stehen in einer Warteschlange und sind nach ihrem Platz nummeriert (#1, #2 …). Erst kommen alle Gesuche, bei denen ein Mitglied selbst mitgeht, dann die Gesuche nur für andere – innerhalb beider Gruppen nach Eingang. Pro Angebot erhält nur die <strong>vorderste passende</strong> Suche das Match – die anderen warten.</p>
-        <p><strong>🙋 Für mich / 👥 nur für andere:</strong> Bei jeder Suche gibst du an, ob das Ticket <strong>für dich selbst</strong> ist oder ob du es <strong>nur für jemand anderes</strong> suchst und selbst nicht mitgehst. Mehr Arten gibt es nicht: Ein Gesuch „für mich“ gilt für dein eigenes Ticket; Karten für andere suchst du mit einem eigenen Gesuch „nur für andere“. Gesuche nur für andere stehen in der Warteschlange <strong>automatisch hinter dem letzten Gesuch, bei dem ein Mitglied selbst mitgeht</strong> – auch hinter solchen, die erst später dazukommen. Die Nummer #n auf der Karte zeigt immer den aktuellen Platz; Gesuche nur für andere tragen das Schild „👥 nur für andere“. Wer bei einem Match verzichtet oder die Frist verstreichen lässt, rückt <strong>einen Platz nach hinten</strong>, bleibt aber immer vor den Gesuchen nur für andere. Alte Gesuche von vor dieser Regel zählen als „für mich selbst“.</p>
+        <p><strong>🙋 Für mich / 👥 nur für andere:</strong> Bei jeder Suche gibst du an, ob das Ticket <strong>für dich selbst</strong> ist oder ob du es <strong>nur für jemand anderes</strong> suchst und selbst nicht mitgehst. Mehr Arten gibt es nicht: Ein Gesuch „für mich“ gilt für dein eigenes Ticket; Karten für andere suchst du mit einem eigenen Gesuch „nur für andere“. Gesuche nur für andere stehen in der Warteschlange <strong>automatisch hinter dem letzten Gesuch, bei dem ein Mitglied selbst mitgeht</strong> – auch hinter solchen, die erst später dazukommen. Die Nummer #n auf der Karte zeigt immer den aktuellen Platz; Gesuche nur für andere tragen das Schild „👥 nur für andere“. Wer bei einem Match verzichtet oder die Frist verstreichen lässt, rückt <strong>einen Platz nach hinten</strong>, bleibt aber immer vor den Gesuchen nur für andere. Alte Gesuche von vor dieser Regel zählen als „für mich selbst“. Jede Zurückstufung wird mit Zeitpunkt und Grund (Verzicht oder Frist) protokolliert, damit sich die Reihenfolge später nachvollziehen lässt.</p>
         ${wqBox()}
         <p><strong>🤝 Deal:</strong> Hat es geklappt, markiert ein Klick auf „Deal" <strong>beide</strong> Einträge (Suche + Angebot) als erledigt.<br>
         <strong>⏭ Verzicht:</strong> Passt es gerade nicht, rutschst du <strong>einen Platz</strong> zurück – die/der Nächste kommt dran, du behältst die zweite Chance. Hinter ein Gesuch nur für andere fällst du dabei nie.<br>
@@ -2072,7 +2104,7 @@ function helpPage(){
         <div class="setup-section-title" style="border:none;margin-bottom:6px">⚡ Matches &amp; queue</div>
         <p>A <strong>match</strong> appears when a search and an offer fit the same stand (or the search is "any") – for swaps, when two wishes fit each other. When there are matches, a gold <strong>⚡ pill</strong> in the match bar shows the count; tapping it opens the match list. Matching entries are also marked with ⚡ in the list. <strong>Jump to the partner:</strong> tap a name in the popup – or “open the partner entry” on a marked entry – to jump straight to the matching entry (where the Signal contact is).</p>
         <p><strong>Allocation by order:</strong> searches wait in a queue and are numbered by their place (#1, #2 …). Searches where a member is going themselves come first, then searches only for others – each group in order of arrival. Each offer goes to the <strong>first matching</strong> search in the queue only – the others wait.</p>
-        <p><strong>🙋 For me / 👥 only for others:</strong> with every search you state whether the ticket is <strong>for yourself</strong> or <strong>only for someone else</strong> and you are not going. There are no other kinds: a search “for me” covers your own ticket; tickets for others go into a separate search “only for others”. Searches only for others are automatically queued <strong>behind the last search where a member is going themselves</strong> – including such searches added later. The #n on the card always shows the current position; searches only for others carry the label “👥 only for others”. Whoever passes on a match or lets the deadline expire moves <strong>one place back</strong>, but always stays ahead of searches only for others. Older searches from before this rule count as “for myself”.</p>
+        <p><strong>🙋 For me / 👥 only for others:</strong> with every search you state whether the ticket is <strong>for yourself</strong> or <strong>only for someone else</strong> and you are not going. There are no other kinds: a search “for me” covers your own ticket; tickets for others go into a separate search “only for others”. Searches only for others are automatically queued <strong>behind the last search where a member is going themselves</strong> – including such searches added later. The #n on the card always shows the current position; searches only for others carry the label “👥 only for others”. Whoever passes on a match or lets the deadline expire moves <strong>one place back</strong>, but always stays ahead of searches only for others. Older searches from before this rule count as “for myself”. Every move back is logged with time and reason (pass or deadline), so the order can be traced later.</p>
         ${wqBox()}
         <p><strong>🤝 Deal:</strong> if it worked out, one click on "Deal" marks <strong>both</strong> entries (search + offer) as done.<br>
         <strong>⏭ Pass:</strong> if it does not suit you right now, you drop <strong>one place</strong> – the next person gets a turn and you keep a second chance. You never fall behind a search only for others.<br>
@@ -2166,7 +2198,11 @@ function ren(){
   partnerMap=matchPartners();
   const _pill=document.getElementById('matchpill');
   if(_pill){
-    if(_ms.length){ _pill.style.display='inline-flex'; document.getElementById('mp-n').textContent=_ms.length; document.getElementById('mp-lbl').textContent=_ms.length===1?t('mp_one'):t('mp_lbl'); _pill.classList.toggle('mp-new',newMatchN>0); }
+    if(_ms.length){ const _mi=_ms.filter(mineMatch).length; // eigene Matches: gelb + 'Dein Match'; nur fremde: neutral
+      _pill.style.display='inline-flex'; _pill.classList.toggle('mp-other',!_mi);
+      document.getElementById('mp-n').textContent=_mi?(_mi===1?'':_mi):_ms.length;
+      document.getElementById('mp-lbl').textContent=_mi?(_mi===1?t('mp_mine1'):t('mp_mine')):(_ms.length===1?t('mp_one'):t('mp_lbl'));
+      _pill.classList.toggle('mp-new',newMatchN>0); }
     else _pill.style.display='none';
   }
   document.getElementById('mbnr').innerHTML='';
@@ -2331,7 +2367,45 @@ ALTER TABLE public.eintraege ADD COLUMN IF NOT EXISTS fuer text;
 DO $do$ BEGIN
   ALTER TABLE public.eintraege ADD CONSTRAINT eintraege_fuer_chk
     CHECK (fuer IN ('selbst','andere'));
-EXCEPTION WHEN duplicate_object THEN NULL; END $do$;`;
+EXCEPTION WHEN duplicate_object THEN NULL; END $do$;
+-- 9. Ereignisprotokoll: wann und warum ein Gesuch zurueckgestuft wurde (Verzicht / Frist)
+CREATE TABLE IF NOT EXISTS public.ereignisse (
+  id uuid DEFAULT gen_random_uuid() PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  eintrag_id uuid NOT NULL REFERENCES public.eintraege(id) ON DELETE CASCADE,
+  spiel_id uuid REFERENCES public.spiele(id) ON DELETE CASCADE,
+  art text NOT NULL CHECK (art IN ('verzicht','frist')),
+  defer_neu int NOT NULL,
+  angebot_id uuid REFERENCES public.eintraege(id) ON DELETE SET NULL,
+  match_since timestamptz
+);
+CREATE INDEX IF NOT EXISTS ereignisse_eintrag_idx ON public.ereignisse(eintrag_id);
+CREATE INDEX IF NOT EXISTS ereignisse_zeit_idx    ON public.ereignisse(created_at);
+ALTER TABLE public.ereignisse ENABLE ROW LEVEL SECURITY;
+DO $do$ BEGIN
+  CREATE POLICY "fs_ev_select" ON public.ereignisse FOR SELECT TO anon USING (true);
+EXCEPTION WHEN duplicate_object THEN NULL; END $do$;
+DO $do$ BEGIN
+  CREATE POLICY "fs_ev_insert" ON public.ereignisse FOR INSERT TO anon WITH CHECK (true);
+EXCEPTION WHEN duplicate_object THEN NULL; END $do$;
+-- Zaehler + Protokoll in einem Schritt; "erwartet" verhindert doppeltes Zaehlen bei zwei Geraeten
+CREATE OR REPLACE FUNCTION public.zurueckstufen(e_id uuid, erwartet int, grund text, angebot uuid DEFAULT NULL)
+RETURNS int LANGUAGE plpgsql SECURITY INVOKER AS $fn$
+DECLARE neu int; ms timestamptz; sp uuid;
+BEGIN
+  IF grund NOT IN ('verzicht','frist') THEN RAISE EXCEPTION 'grund muss verzicht oder frist sein'; END IF;
+  SELECT match_since, spiel_id INTO ms, sp FROM public.eintraege WHERE id = e_id;
+  UPDATE public.eintraege
+     SET defer = defer + 1,
+         match_since = CASE WHEN grund = 'frist' THEN NULL ELSE match_since END
+   WHERE id = e_id AND defer = erwartet AND status = 'offen'
+  RETURNING defer INTO neu;
+  IF neu IS NULL THEN RETURN NULL; END IF;
+  INSERT INTO public.ereignisse(eintrag_id, spiel_id, art, defer_neu, angebot_id, match_since)
+  VALUES (e_id, sp, grund, neu, angebot, ms);
+  RETURN neu;
+END $fn$;
+GRANT EXECUTE ON FUNCTION public.zurueckstufen(uuid,int,text,uuid) TO anon;`;
 
   const cc=cm==='live'?'ok':cm==='local'?'lc':'er';
   const ct=cm==='live'?'✓ Verbunden mit Supabase – Real-time aktiv'

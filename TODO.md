@@ -17,6 +17,17 @@ Lebende Liste offener Punkte. Stand: 2026-09-26.
   - **Begleit-Funktion ausgebaut (Stephan, 22.11.2026):** „Für mich selbst“ = genau ein Ticket. Setup-Feld
     und Logik zu `max_begleit` entfernt; der Key in der Tabelle `config` bleibt wirkungslos stehen.
     Alte Gesuche mit höherer Anzahl behalten sie beim Bearbeiten (Bestandsschutz).
+  - **Ereignisprotokoll für Zurückstufungen (Stephan, 23.11.2026):** Tabelle `ereignisse` + RPC
+    `zurueckstufen` (Zeitpunkt, Grund Verzicht/Frist, zugeordnetes Angebot). Migration
+    `migration-2026-11-23-ereignisprotokoll.sql` im Supabase-SQL-Editor ausführen; Reihenfolge zum
+    Deploy ist egal (App fällt ohne RPC auf das alte Update zurück). Nachtbericht zeigt den Grund.
+- [x] **Fremde Matches wirkten wie eigene (Kiesel, 05.12.2026):** Banner „Passt zu dir“ stand auf jeder
+  Match-Karte, Knopf und Start-Hinweis zählten alle Matches. Jetzt: Ansprache nur für Beteiligte, fremde
+  Matches neutral („Match mit …“, „n Matches im Spiel“). Hilfe DE/EN ergänzt.
+- [ ] **Korrigierte Routine-Skripte auf den Rechner bringen, auf dem die Nachtroutine läuft** (dort lief am
+  24.11. und 01.12.2026 noch das alte `aufraeumen.ps1` und hat das Abschluss-Protokoll überschrieben).
+- [ ] **Migration Ereignisprotokoll in Supabase ausführen** und danach mit einem Test-Verzicht prüfen,
+  dass eine Zeile in `ereignisse` entsteht.
   - **Korrektur (Stephan, 26.09.2026):** „Für mich selbst" gilt auch **mit Begleitung** (Anzahl frei);
     „für andere" nur, wenn das Mitglied selbst **nicht** mitgeht. Die zuerst ausgelieferte Fassung
     (selbst = genau 1 Ticket, Begleitung als zweites Gesuch, ein Gesuch je Art) ist zurückgenommen —
